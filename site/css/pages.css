@@ -1,19 +1,19 @@
 /* Inner pages (shop, product, Tavelo, fitting, sell). Built on home.css tokens and components. */
 
 /* ---------- page hero ---------- */
-.phero{padding:140px 0 56px;background:radial-gradient(rgba(13,13,15,.09) 1px,transparent 1.2px) 0 0/22px 22px,var(--bg)}
+.phero{padding:140px 0 56px;background:var(--bg)}
 .phero h1{font-size:clamp(44px,7vw,96px);letter-spacing:-.05em;line-height:.95}
 .phero .sub{margin-top:20px}
 .phero .btns{margin-top:30px}
 .crumbs{display:flex;gap:8px;flex-wrap:wrap;color:var(--muted);margin-bottom:22px}
 .crumbs a:hover{color:var(--ink)}
 .crumbs span[aria-hidden]{opacity:.5}
-.phero.dark{background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/22px 22px,radial-gradient(70% 90% at 90% 10%,rgba(126,168,255,.16),transparent 60%),var(--dark);color:#fff}
+.phero.dark{background:var(--dark);color:#fff}
 .phero.dark .sub{color:rgba(255,255,255,.62)}
 .phero.dark .crumbs{color:rgba(255,255,255,.45)}
 .sec{padding:clamp(72px,9vw,128px) 0}
 .sec.tight{padding-top:0}
-.sec-dark{background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/22px 22px,var(--dark);color:#fff}
+.sec-dark{background:var(--dark);color:#fff}
 .sec-dark .sub{color:rgba(255,255,255,.62)}
 .sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
 .sec-head h2{font-size:clamp(32px,4.4vw,56px)}
@@ -114,7 +114,7 @@
 /* price card */
 .pricing{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:stretch}
 .plan{padding:34px;border-radius:26px;background:var(--dark);color:#fff;position:relative;overflow:hidden}
-.plan::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 100% 0,rgba(255,90,31,.22),transparent 60%);pointer-events:none}
+.plan::after{content:none}
 .plan .price b{font-size:56px}
 .plan ul{list-style:none;margin:22px 0 28px;display:grid;gap:10px}
 .plan li{display:flex;gap:10px;align-items:center;color:rgba(255,255,255,.8)}
@@ -242,7 +242,7 @@ a.fcard:hover{transform:translateY(-3px);border-color:var(--ink)}
 .form-card .wiz-nav .btn{width:auto;height:48px;margin:0;min-width:120px}
 .wiz-nav .btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
 .wiz-nav .btn[hidden]{display:none}
-.size-result{padding:26px;border-radius:22px;color:#fff;text-align:center;background:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.2px) 0 0/22px 22px,radial-gradient(70% 90% at 100% 0,rgba(255,90,31,.24),transparent 60%),var(--dark)}
+.size-result{padding:26px;border-radius:22px;color:#fff;text-align:center;background:var(--dark)}
 .size-result .eyebrow{color:rgba(255,255,255,.55);margin-bottom:6px}
 .size-result b{display:block;font-size:clamp(72px,10vw,112px);letter-spacing:-.06em;line-height:1}
 .size-result p{color:rgba(255,255,255,.7);font-size:15px;max-width:30em;margin:12px auto 0}
