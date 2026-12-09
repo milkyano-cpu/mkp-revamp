@@ -146,16 +146,16 @@ h2{font-size:clamp(36px,5.4vw,72px)}
 .qv-x{position:absolute;top:16px;right:16px;z-index:5;width:42px;height:42px;border-radius:50%;background:rgba(251,251,250,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);color:var(--ink);font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.1);transition:transform .25s var(--ease)}
 .qv-x:hover{transform:rotate(90deg)}
 .pdp.in-modal{padding:28px 0 40px}
-.pdp.in-modal .crumbs{padding-right:56px;align-items:center}
-.pdp.in-modal .crumb-full{margin-left:auto;color:var(--ink);font-weight:700}
+.pdp.in-modal .crumbs{padding-right:64px;align-items:center;min-height:42px;padding-top:16px;margin-top:0}
+.pdp.in-modal .crumb-full{color:var(--ink);font-weight:600;font-size:13px;letter-spacing:.02em;text-transform:none;text-decoration:underline;text-underline-offset:3px}
 .pdp.in-modal .buy{top:24px}
 .pdp.in-modal .pdp-body{padding-bottom:24px}
 @media (max-width:860px){
   .qv{padding:12px}
   .qv-card{border-radius:22px}
   .pdp.in-modal{padding-top:18px}
-  .pdp.in-modal .crumbs{flex-wrap:wrap}
-  .pdp.in-modal .crumb-full{margin-left:0;flex-basis:100%}
+  .pdp.in-modal .crumbs{flex-wrap:nowrap}
+  .pdp.in-modal .crumb-full{margin-left:0}
 }
 /* "More" dropdown */
 .nav-more{position:relative;display:flex}
@@ -715,3 +715,20 @@ img.tony-av{width:40px;height:40px;border-radius:50%;object-fit:cover;background
 @keyframes skel{to{background-position:-200% 0}}
 @media (prefers-reduced-motion:reduce){.sk{animation:none}}
 .load-failed{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px 0}
+
+
+/* ---------- seasonal art: illustrated Melbourne trail above the footer (Mike, 9 Dec) ---------- */
+:root{--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.foot-art{position:relative;overflow:hidden;line-height:0;background:var(--bg)}
+/* the page colour melts into the art's sky (mask), the art runs into the dark footer (::after) */
+.foot-art img{width:100%;height:auto;aspect-ratio:4/1;object-fit:cover;object-position:50% 100%;display:block;
+  -webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%)}
+/* film grain over the illustration (CSS noise, no extra image) */
+.foot-art::before{content:"";position:absolute;inset:0;background:var(--grain);opacity:.18;mix-blend-mode:multiply;pointer-events:none;z-index:1}
+.foot-art::after{content:"";position:absolute;inset:auto 0 0 0;height:24%;background:linear-gradient(transparent,var(--dark));z-index:2}
+@media (max-width:700px){.foot-art img{aspect-ratio:2.2/1;object-position:42% 100%}}
+
+/* header art (experiment, ?art=on only): the Beach Road scene sits low behind the hero bike */
+.hero-art .story-static .story-stage{background:var(--hero-art) 50% 100%/min(1800px,140%) auto no-repeat,var(--bg)}
+.hero-art .story-static .story-stage::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.12;pointer-events:none;mix-blend-mode:multiply}
+@media (max-width:700px){.hero-art .story-static .story-stage{background-size:260% auto;background-position:30% 100%}}

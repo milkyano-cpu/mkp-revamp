@@ -52,7 +52,7 @@
   if (navHost) {
     navHost.outerHTML = `
 <header class="nav" id="nav">
-  <a class="brand" href="/" aria-label="MKP Bikes home"><img src="/img/mkp-logo.jpg" alt=""><span>MKP</span></a>
+  <a class="brand" href="/" aria-label="MKP Bikes home"><img src="/img/mkp-logo.jpg" alt=""></a>
   <nav class="nav-links" aria-label="Main">
     ${links.map(([h, t, k]) => `<a href="${h}"${k === page ? ' class="cur" aria-current="page"' : ''}>${t}</a>`).join('')}
     <div class="nav-more">
@@ -104,9 +104,23 @@
   addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 
   // ---------- footer ----------
+  // ---------- seasonal art (Mike, 9 Dec) ----------
+  // One line to change per season: 'everyday' or 'christmas' (add a folder in /img/seasons/<name>/ for a new one).
+  // Preview override: ?season=everyday|christmas. Header art is an experiment: only shows with ?art=on.
+  const SEASON_DEFAULT = 'christmas';
+  const qs = new URLSearchParams(location.search);
+  const SEASON = /^[a-z]+$/.test(qs.get('season') || '') ? qs.get('season') : SEASON_DEFAULT;
+  const ART = `/img/seasons/${SEASON}`;
+  document.documentElement.dataset.season = SEASON;
+  if (qs.get('art') === 'on') {
+    document.documentElement.classList.add('hero-art');
+    document.documentElement.style.setProperty('--hero-art', `url(${ART}/header.webp)`);
+  }
+
   const footHost = document.getElementById('site-foot');
   if (footHost) {
     footHost.outerHTML = `
+<div class="foot-art" aria-hidden="true"><img src="${ART}/footer.webp" srcset="${ART}/footer-1200.webp 1200w, ${ART}/footer.webp 2400w" sizes="100vw" width="2400" height="600" alt="" loading="lazy" decoding="async"></div>
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="foot-brand-col">
@@ -255,7 +269,7 @@
 <section class="pdp${modal ? ' in-modal' : ''}">
   <div class="wrap">
     <nav class="crumbs mono" aria-label="Breadcrumb">${modal
-      ? `<span>${kindLabel}</span><span aria-hidden="true">/</span><span>${esc(b.name)}</span><a class="crumb-full" href="${url}" data-full>Open full page ↗</a>`
+      ? `<a class="crumb-full" href="${url}" data-full>Open full page ↗</a>`
       : `<a href="/">Home</a><span aria-hidden="true">/</span><a href="/bikes.html?type=${b.kind}">${kindLabel}</a><span aria-hidden="true">/</span><span>${esc(b.name)}</span>`}</nav>
     <div class="pdp-in">
       <div class="gallery">
