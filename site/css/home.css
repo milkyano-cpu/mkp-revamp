@@ -727,7 +727,10 @@ img.tony-av{width:40px;height:40px;border-radius:50%;object-fit:cover;background
 .foot-art::after{content:"";position:absolute;inset:auto 0 0 0;height:24%;background:linear-gradient(transparent,var(--dark));z-index:2}
 @media (max-width:700px){.foot-art img{aspect-ratio:2.2/1;object-position:42% 100%}}
 
-/* header art (experiment, ?art=on only): the Beach Road scene sits low behind the hero bike */
-.hero-art .story-static .story-stage{background:var(--hero-art) 50% 100%/min(1800px,140%) auto no-repeat,var(--bg)}
-.hero-art .story-static .story-stage::after{content:"";position:absolute;inset:0;background:var(--grain);opacity:.12;pointer-events:none;mix-blend-mode:multiply}
-@media (max-width:700px){.hero-art .story-static .story-stage{background-size:260% auto;background-position:30% 100%}}
+/* header art (experiment, ?art=on only): the Beach Road scene sits low behind the hero, fading up into the page */
+.hero-art .story-static .story-stage{position:relative;isolation:isolate}
+.hero-art .story-static .story-stage::before{content:"";position:absolute;inset:auto 0 0 0;height:46%;z-index:-1;pointer-events:none;
+  background:var(--hero-art) 50% 100%/cover no-repeat;opacity:.8;
+  -webkit-mask-image:linear-gradient(transparent,#000 55%);mask-image:linear-gradient(transparent,#000 55%)}
+.hero-art .story-static .story-stage::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--grain);opacity:.1;pointer-events:none;mix-blend-mode:multiply}
+@media (max-width:700px){.hero-art .story-static .story-stage::before{height:30%;background-size:auto 100%;background-position:28% 100%}}
