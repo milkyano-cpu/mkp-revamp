@@ -38,7 +38,7 @@
           <button type="button" data-fit="triathlon" role="radio" aria-checked="false"><span class="mono">TT Bike Fit</span><b>$240</b></button>
         </div>
         <p class="mono" style="color:var(--muted);margin-top:10px">AUD · 90 min</p>
-        <p class="book-note fit-tri-note" hidden>Booking a TT fit? Pick a time and add "TT fit" in the notes so Ash sets up for your time trial or triathlon bike.</p>
+        <p class="book-note fit-tri-note" hidden>Booking a TT fit: this calendar is Ash's TT fit booking.</p>
         <ul class="checks">
           <li>Pre-fit consultation and goals</li>
           <li>Functional movement screening</li>
@@ -70,7 +70,19 @@
   // Road $180 / Triathlon $240: both book through Ash's one Calendly event, so the choice is shown and noted here
   (() => {
     const btns = [...document.querySelectorAll('.fit-pick button')], note = document.querySelector('.fit-tri-note');
-    const set = f => { btns.forEach(b => { const on = b.dataset.fit === f; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); note.hidden = f !== 'triathlon'; };
+    // TT fit has its own Calendly event (Ash, 9 Dec); road keeps the comprehensive fit event
+    const CAL = { road: 'https://calendly.com/ash-mkp-bikes/comprehensive-bike-fit-mkp-bikes', triathlon: 'https://calendly.com/ash-mkp-bikes/tt-fit' };
+    const QS = '?hide_gdpr_banner=1&background_color=fbfbfa&text_color=0d0d0f&primary_color=0d0d0f';
+    let cur = '';
+    const cal = f => {
+      if (f === cur) return; cur = f;
+      const box = document.querySelector('.calendly-inline-widget'), fb = document.querySelector('.cal-fallback a[href*="calendly"]');
+      if (fb) fb.href = CAL[f];
+      if (!box) return;
+      if (window.Calendly && Calendly.initInlineWidget) { box.innerHTML = ''; Calendly.initInlineWidget({ url: CAL[f] + QS, parentElement: box }); }
+      else box.dataset.url = CAL[f] + QS;
+    };
+    const set = f => { btns.forEach(b => { const on = b.dataset.fit === f; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); note.hidden = f !== 'triathlon'; cal(f); };
     btns.forEach(b => b.addEventListener('click', () => set(b.dataset.fit)));
     set(new URLSearchParams(location.search).get('fit') === 'triathlon' ? 'triathlon' : 'road');
   })();

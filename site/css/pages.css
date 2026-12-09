@@ -455,3 +455,12 @@ a.fcard:hover{transform:translateY(-3px);border-color:var(--ink)}
   .chips-size::-webkit-scrollbar{display:none}
   .chips-size .chip{flex:none}
 }
+
+/* ---------- fitting page additions (Ash, 9 Dec) ---------- */
+.fit-notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:-18px 0 28px;font-size:15px;color:var(--ink-2)}
+@media (min-width:901px){.pricing .plans:not(.plans-more){grid-column:1;grid-row:1}.pricing .plans-more{grid-column:1;grid-row:2}.pricing .addons{grid-column:2;grid-row:1 / span 2}}
+.plans-more{margin-top:0}
+.plan .plan-fine{font-size:13.5px;color:rgba(255,255,255,.55);margin:0 0 22px;max-width:34em}
+.plans .plan .price + .plan-fine{margin-top:16px}
+.plans .plan.plan-service ul{margin-top:16px}
+.addon-report{border-style:dashed}
