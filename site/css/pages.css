@@ -464,3 +464,10 @@ a.fcard:hover{transform:translateY(-3px);border-color:var(--ink)}
 .plans .plan .price + .plan-fine{margin-top:16px}
 .plans .plan.plan-service ul{margin-top:16px}
 .addon-report{border-style:dashed}
+
+.fit-notice-sm{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:14px;color:var(--ink-2);margin-top:14px}
+.fit-more{font-size:14px;color:var(--ink-2);margin-top:10px}
+.book-more{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+.book-more ul{list-style:none;display:grid;gap:10px;margin-top:10px;font-size:14px}
+.book-more li b{font-weight:600}
+.book-more .link{margin-left:6px}

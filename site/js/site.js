@@ -114,14 +114,13 @@
   document.documentElement.dataset.season = SEASON;
   if (qs.get('art') === 'on') {
     document.documentElement.classList.add('hero-art');
-    document.documentElement.style.setProperty('--hero-art', `url(${ART}/header.webp)`);
+    document.documentElement.style.setProperty('--hero-art', `url(${ART}/header.png)`);
   }
 
   const footHost = document.getElementById('site-foot');
   if (footHost) {
     footHost.outerHTML = `
-<div class="foot-art" aria-hidden="true"><img src="${ART}/footer.webp" srcset="${ART}/footer-1200.webp 1200w, ${ART}/footer.webp 2400w" sizes="100vw" width="2400" height="600" alt="" loading="lazy" decoding="async"></div>
-<footer class="foot">
+<footer class="foot foot--art">
   <div class="wrap foot-in">
     <div class="foot-brand-col">
       <div class="foot-brand"><img src="/img/mkp-logo.jpg" alt=""><span>MKP Bikes</span></div>
@@ -134,6 +133,7 @@
     </div>
   </div>
   <div class="wrap foot-fine mono"><span>© ${new Date().getFullYear()} MKP Bikes</span><a href="${window.MKP_API && MKP_API.onLive ? '' : LIVE}/admin" rel="nofollow">Admin Panel</a></div>
+  <div class="foot-art" aria-hidden="true"><img src="${ART}/footer.png" srcset="${ART}/footer-1200.png 1200w, ${ART}/footer.png 2400w" sizes="100vw" width="2400" height="600" alt="" loading="lazy" decoding="async"></div>
 </footer>`;
   }
 
